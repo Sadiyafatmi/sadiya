@@ -1,989 +1,544 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-     <meta charset="UTF-8">
+    <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Sadiya Fatmi</title>
-    <link rel="stylesheet" href="style.css">
-    <link rel="stylesheet" href="./responsive.css">
-    <link rel="icon" type="image" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAJQAAACUCAMAAABC4vDmAAAAaVBMVEX5+fkAAAD6+vrx8fF8fHz///9mZmaMjIxTU1N/f3/u7u7IyMh5eXlpaWmIiIikpKQwMDDV1dUODg5ERETAwMAeHh5zc3Pm5uZgYGC2traWlpYmJibc3NxYWFidnZ2rq6s5OTlLS0sWFha62CStAAADgklEQVR4nO2b23LiMAxAbaeCkAtJuORGSKD//5FrJ7RlOwQksXi7OzoPnXSm4INsK7JKVGDUD8MESqRQiBQWkcIiUlhECotIYREpLCKFRaSwiBQWkcIiUlhECotIYREpLCKFRaSwiBQWkcIiUlj+RykDKIgjPCNljaJdv3zMuqANwZcyUGW5xhGDHykI2gNSSe/9RMpAccIqaR1GXqRgh1fSOqHNHlOK5qQLH1LQkZxCohNLygQ1xWlPDRRLCjJSoHZUJ46UgQ3Fqafmc5YUNASlLTFvsqVKvFNbMZwYUqbaXg97COc4rneKPnVMqWL/pZQ3hTJzkKsDvtR14mwDO/AsPCOe1Nc6z7iheKFUC0/F449KxR+73RllN6ZvfF+/Uqa41FENuKgtg+gbyq6zYPzpUSoKp1wQ2aDcvAnWTaDifjVU/nafgmQcemFzQXW+nTOPBUC3OKwiX3lKQTEOvDZ2JmeL9B0YaO3+ZC0uVpWQf0rNlun7DpRZaV0qP/e+S/ocp287J6VPdlsqW8fXxPqcK2WUW1X57EKfsOUBDE7eS+niXpRfRr1T7pV2/ip30foo8pQr0q3V2eXN+XrPnqtMcLQX717K4Q+rAe4VfKfOTPOsa09SCqLE5XQzLpub5J193ymlVb4aHEbFuR5szTS3rM52+tS0Eair6omuC0BRlnFnonV4S2phV1w05bGaeid7rhUUFF1gICri7xxtsfVZUJw6f1Lu5WOlYm70ztY2I8Alt7576089tFVfm8BXf+rxO18V88RD8ssiBdcpzF+k3EKaPckExdWW9NTJc0omHtrVDMnV2dCmLGL2ZGd004S/DXyPlHjmYd/7zlgjPR4xPEhBjI6Sw0tz//PohyPz0smrsE39kS25IGZJkVqe5N4w74hF6w2TJ48ntXqxE+vYfsYrHRrOGfmJBgeClNdOeK6Td5d8HQOnDcuKVFwvHpImWVEZnhJvoSPx2fP0gEhhESksIoVFpLCIFBaRwiJSWEQKi0hhESksIoVFpLCIFBaRwiJSWEQKi0hhESksIoVFpLCIFBaRwiJSWH6qVPL240gU/n/n/vh3pEiPgL2AUWrQaTr+Nj1nlWb9afo65PvyrwhOUnlTtmnbp1U4tGnWlHU/pEPy1pd9QnhidZak3tvP5r5zXa/Tjb2sN3pjsZ84TPt6Wa+TdHnelulb0ru//wXMHjJUiHvIpgAAAABJRU5ErkJggg==" />
+    <title>Sadiya Fatmi | Full Stack Developer</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <link rel="icon" type="image/png" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAJQAAACUCAMAAABC4vDmAAAAaVBMVEX5+fkAAAD6+vrx8fF8fHz///9mZmaMjIxTU1N/f3/u7u7IyMh5eXlpaWmIiIikpKQwMDDV1dUODg5ERETAwMAeHh5zc3Pm5uZgYGC2traWlpYmJibc3NxYWFidnZ2rq6s5OTlLS0sWFha62CStAAADgklEQVR4nO2b23LiMAxAbaeCkAtJuORGSKD//5FrJ7RlOwQksXi7OzoPnXSm4INsK7JKVGDUD8MESqRQiBQWkcIiUlhECotIYREpLCKFRaSwiBQWkcIiUlhECotIYREpLCKFRaSwiBQWkcIiUlj+RykDKIgjPCNljaJdv3zMuqANwZcyUGW5xhGDHykI2gNSSe/9RMpAccIqaR1GXqRgh1fSOqHNHlOK5qQLH1LQkZxCohNLygQ1xWlPDRRLCjJSoHZUJ46UgQ3Fqafmc5YUNASlLTFvsqVKvFNbMZwYUqbaXg97COc4rneKPnVMqWL/pZQ3hTJzkKsDvtR14mwDO/AsPCOe1Nc6z7iheKFUC0/F449KxR+73RllN6ZvfF+/Uqa41FENuKgtg+gbyq6zYPzpUSoKp1wQ2aDcvAnWTaDifjVU/nafgmQcemFzQXW+nTOPBUC3OKwiX3lKQTEOvDZ2JmeL9B0YaO3+ZC0uVpWQf0rNlun7DpRZaV0qP/e+S/ocp287J6VPdlsqW8fXxPqcK2WUW1X57EKfsOUBDE7eS+niXpRfRr1T7pV2/ip30foo8pQr0q3V2eXN+XrPnqtMcLQX717K4Q+rAe4VfKfOTPOsa09SCqLE5XQzLpub5J193ymlVb4aHEbFuR5szTS3rM52+tS0Eair6omuC0BRlnFnonV4S2phV1w05bGaeid7rhUUFF1gICri7xxtsfVZUJw6f1Lu5WOlYm70ztY2I8Alt7576089tFVfm8BXf+rxO18V88RD8ssiBdcpzF+k3EKaPckExdWW9NTJc0omHtrVDMnV2dCmLGL2ZGd004S/DXyPlHjmYd/7zlgjPR4xPEhBjI6Sw0tz//PohyPz0smrsE39kS25IGZJkVqe5N4w74hF6w2TJ48ntXqxE+vYfsYrHRrOGfmJBgeClNdOeK6Td5d8HQOnDcuKVFwvHpImWVEZnhJvoSPx2fP0gEhhESksIoVFpLCIFBaRwiJSWEQKi0hhESksIoVFpLCIFBaRwiJSWEQKi0hhESksIoVFpLCIFBaRwiJSWH6qVPL240gU/n/n/vh3pEiPgL2AUWrQaTr+Nj1nlWb9afo65PvyrwhOUnlTtmnbp1U4tGnWlHU/pEPy1pd9QnhidZak3tvP5r5zXa/Tjb2sN3pjsZ84TPt6Wa+TdHnelulb0ru//wXMHjJUiHvIpgAAAABJRU5ErkJggg==" />
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@100;200;300;400;500;600;700&display=swap');
+
+        :root {
+            --main-color: #c120a8;
+            --white: #c176b9;
+            --text-color: #FFF;
+            --bg-color: #080808;
+            --second-bg-color: #151515;
+            --light-color: #c176b9;
+        }
+
+        * {
+            font-family: 'Poppins', sans-serif;
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            text-transform: capitalize;
+            transition: all .2s linear;
+            text-decoration: none;
+        }
+
+        /* Skills Section */
+        .skills {
+            min-height: 80vh;
+            background-color: var(--bg-color);
+            padding: 4rem 5%;
+            display: flex;
+            flex-flow: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .skills .heading {
+            color: var(--text-color);
+            font-size: 3.5rem;
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .skills .heading span {
+            color: var(--main-color);
+        }
+
+        .skills-container {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: center;
+            gap: 2rem;
+            width: 100%;
+            max-width: 900px;
+        }
+
+        .skill-box {
+            flex: 1 1 300px;
+            background: linear-gradient(145deg, var(--second-bg-color), var(--bg-color));
+            border-radius: 1.5rem;
+            padding: 2rem 1.5rem;
+            border: .2rem solid var(--main-color);
+            transition: .5s ease-in-out;
+        }
+
+        .skill-box:hover {
+            box-shadow: 0 0 20px var(--main-color);
+            transform: translateY(-0.5rem);
+        }
+
+        .skill-box h3 {
+            font-size: 2rem;
+            color: var(--main-color);
+            text-align: center;
+            margin-bottom: 1.5rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            border-bottom: .2rem solid var(--main-color);
+            padding-bottom: 0.8rem;
+        }
+
+        .skill-icons {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(90px, 1fr));
+            gap: 1rem;
+            padding: 0.5rem;
+        }
+
+        .skill-icon {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            padding: 1rem 0.5rem;
+            background-color: var(--bg-color);
+            border-radius: 1rem;
+            border: .1rem solid var(--main-color);
+            transition: .3s ease-in-out;
+        }
+
+        .skill-icon:hover {
+            background-color: var(--main-color);
+            transform: scale(1.02);
+            box-shadow: 0 0 10px var(--main-color);
+        }
+
+        .skill-icon i {
+            font-size: 2.5rem;
+            color: var(--main-color);
+            transition: .3s ease-in-out;
+        }
+
+        .skill-icon:hover i {
+            color: var(--text-color);
+        }
+
+        .skill-icon span {
+            font-size: 1.2rem;
+            color: var(--text-color);
+            font-weight: 500;
+        }
+
+        @media(max-width:700px) {
+            .skills { padding: 3rem 5%; }
+            .skills .heading { font-size: 3rem; }
+            .skill-box h3 { font-size: 1.8rem; }
+            .skill-icons { grid-template-columns: repeat(auto-fit, minmax(70px, 1fr)); gap: 0.8rem; }
+            .skill-icon i { font-size: 2rem; }
+            .skill-icon span { font-size: 1rem; }
+        }
+        @media(max-width:450px) {
+            .skill-icons { grid-template-columns: repeat(3, 1fr); }
+            .skill-icon i { font-size: 1.8rem; }
+        }
+
+        ::-webkit-scrollbar { width: 1rem; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: var(--main-color); border-radius: 1rem; }
+
+        html {
+            font-size: 62.5%;
+            scroll-behavior: smooth;
+        }
+
+        /* Enquiry Box */
+        .enquiry-box {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: linear-gradient(135deg, #0a0a0a, #2b0a3d);
+            color: #fff;
+            padding: 1rem 1.6rem;
+            border-radius: 1.2rem;
+            display: flex;
+            align-items: center;
+            gap: 1.2rem;
+            font-size: 1.2rem;
+            box-shadow: 0 0 20px rgba(160, 64, 255, 0.45);
+            z-index: 9999;
+            border: 1px solid rgba(180, 100, 255, 0.4);
+            flex-wrap: wrap;
+        }
+        .enquiry-actions { display: flex; gap: 1rem; }
+        .yes-btn {
+            background: linear-gradient(135deg, #7f00ff, #b266ff);
+            color: #fff;
+            padding: 0.4rem 1.4rem;
+            border-radius: 2rem;
+            font-weight: 600;
+            font-size: 1.1rem;
+        }
+        .yes-btn:hover { box-shadow: 0 0 12px rgba(180, 100, 255, 0.8); transform: translateY(-1px); }
+        .no-btn {
+            background: transparent;
+            border: 1px solid #b266ff;
+            color: #d9b3ff;
+            padding: 0.4rem 1.4rem;
+            border-radius: 2rem;
+            font-size: 1.1rem;
+            cursor: pointer;
+        }
+        .no-btn:hover { background-color: rgba(178, 102, 255, 0.15); }
+
+        body { background-color: var(--bg-color); }
+
+        /* HEADER - reduced vertical padding for minimal height */
+        .header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 100;
+            background-color: rgba(8, 8, 8, 0.95);
+            backdrop-filter: blur(8px);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 1rem 5%;
+            border-bottom: 1px solid rgba(193, 32, 168, 0.3);
+        }
+
+        .logo {
+            font-size: 2rem;
+            color: var(--text-color);
+            font-weight: 600;
+        }
+        .logo span { color: var(--main-color); }
+
+        .header .navbar a {
+            font-size: 1.5rem;
+            color: var(--text-color);
+            font-weight: 500;
+            margin: 0 1rem;
+        }
+        .header .navbar a:hover { color: var(--main-color); text-decoration: underline; }
+
+        /* HOME SECTION - minimal top gap */
+        section { padding: 5rem 5%; }
+        .home {
+            min-height: 92vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 4rem;
+            padding-top: 7rem;   /* drastically reduced from 9rem+ to close navbar gap */
+            padding-bottom: 4rem;
+        }
+
+        .home .content {
+            display: flex;
+            flex-flow: column;
+            align-items: start;
+            gap: 1rem;
+        }
+        .home .content h1 { font-size: 4rem; color: var(--text-color); }
+        .home .content h1 span { color: var(--main-color); }
+        .home .content h3 { font-size: 2rem; color: var(--text-color); }
+        .home .content p {
+            color: var(--text-color);
+            font-size: 1.2rem;
+            text-transform: lowercase;
+            line-height: 1.5;
+            width: 50rem;
+            margin-bottom: 1rem;
+        }
+        .home .content .flex-btn .btn {
+            color: var(--main-color);
+            background-color: var(--bg-color);
+            padding: 1rem 2rem;
+            font-size: 1.5rem;
+            font-weight: 500;
+            border: .2rem solid var(--main-color);
+            display: inline-block;
+        }
+        .home .content .flex-btn .btn:hover {
+            background-color: var(--main-color);
+            color: var(--text-color);
+            box-shadow: .1rem .5rem 1rem var(--main-color);
+        }
+        .home img {
+            border-radius: 50%;
+            height: 40rem;
+            width: 40rem;
+            object-fit: cover;
+            box-shadow: 0 0 2rem var(--main-color);
+        }
+        .home img:hover { box-shadow: 0 0 2.5rem var(--main-color), 0 0 5rem var(--main-color); }
+
+        /* text animation */
+        .text-animation { font-size: 2rem; color: var(--text-color); min-width: 28rem; font-weight: 600; }
+        .text-animation span { position: relative; }
+        .text-animation span::before {
+            content: "web developer";
+            color: var(--main-color);
+            animation: words 20s infinite;
+        }
+        .text-animation span::after {
+            content: "";
+            background-color: var(--bg-color);
+            position: absolute;
+            width: calc(100% + 8px);
+            height: 100%;
+            border-left: 3px solid var(--bg-color);
+            right: -8px;
+            animation: cursor 0.6s infinite, typing 20s steps(14) infinite;
+        }
+        @keyframes cursor { to { border-left: 2px solid var(--main-color); } }
+        @keyframes words {
+            0%,20% { content: "Full Stack Developer"; }
+            61%,80% { content: "Web Developer"; }
+        }
+        @keyframes typing {
+            10%,15%,30%,35%,50%,55%,70%,75%,90%,95% { width: 0; }
+            5%,20%,25%,40%,45%,60%,65%,80%,85% { width: calc(100% + 8px); }
+        }
+
+        .menu i {
+            color: var(--white);
+            font-size: 2rem;
+            display: none;
+        }
+        .menu i:hover { color: var(--main-color); }
+
+        /* Services */
+        .services {
+            min-height: 100vh;
+            background-color: var(--bg-color);
+            padding: 5rem 5%;
+            display: flex;
+            flex-flow: column;
+            align-items: center;
+            justify-content: center;
+        }
+        .services .heading {
+            color: var(--text-color);
+            font-size: 4rem;
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+        .services .box-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 2rem;
+            width: 100%;
+        }
+        .services .box-container .box {
+            background-color: var(--main-color);
+            width: 40rem;
+            padding: 2rem;
+            border-radius: 3rem;
+            border: .2rem solid var(--main-color);
+            transition: .5s ease;
+        }
+        .services .box-container .box:hover {
+            background-color: var(--white);
+            box-shadow: .1rem .5rem 1rem var(--main-color);
+            transform: scale(1.03);
+        }
+        .services .box-container .box h3 {
+            font-size: 1.7rem;
+            color: var(--text-color);
+            margin-bottom: 1rem;
+        }
+        .services .box-container .box p {
+            font-size: 1.2rem;
+            color: var(--text-color);
+            line-height: 2;
+        }
+        .services .box-container .box:hover p,
+        .services .box-container .box:hover h3 { color: var(--bg-color); }
+
+        /* Contact */
+        .contact {
+            min-height: 100vh;
+            background-color: var(--bg-color);
+            padding: 5rem 5%;
+            display: flex;
+            flex-flow: column;
+            align-items: center;
+            justify-content: center;
+        }
+        .contact .heading {
+            color: var(--text-color);
+            font-size: 4rem;
+            margin-bottom: 2rem;
+        }
+        .contact .heading span { color: var(--main-color); }
+        .contact .form-container form {
+            display: flex;
+            gap: 1rem;
+            padding: 2rem;
+            width: 100%;
+        }
+        .contact .form-container form .inputs,
+        .contact .form-container form .text {
+            display: flex;
+            flex-flow: column;
+            gap: 1rem;
+            width: 49%;
+        }
+        .contact .form-container form .inputs .input,
+        .contact .form-container form .text textarea {
+            background-color: var(--bg-color);
+            border: .1rem solid var(--main-color);
+            padding: 1rem;
+            border-radius: 1rem;
+            width: 90%;
+            outline: none;
+            color: var(--text-color);
+            font-size: 1.5rem;
+        }
+        .contact .form-container form .text textarea {
+            height: 15rem;
+            resize: none;
+        }
+        .contact .form-container form .text .btn {
+            color: var(--text-color);
+            font-size: 1.6rem;
+            text-transform: uppercase;
+            padding: 1rem 2rem;
+            border-radius: 3rem;
+            background-color: var(--main-color);
+            border: none;
+            cursor: pointer;
+            box-shadow: 0 0 25px var(--main-color);
+        }
+        .contact .form-container form .text .btn:hover {
+            box-shadow: 0 0 25px var(--main-color), 0 0 50px var(--main-color);
+        }
+
+        /* Contact Info */
+        .contact-info {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 2rem;
+            margin-top: 3rem;
+            width: 100%;
+        }
+        .info-box {
+            background: linear-gradient(145deg, var(--second-bg-color), var(--bg-color));
+            border: .2rem solid var(--main-color);
+            border-radius: 1.5rem;
+            padding: 1.2rem 2rem;
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+            transition: .3s;
+            min-width: 260px;
+        }
+        .info-box:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 0 20px var(--main-color);
+            background-color: var(--main-color);
+        }
+        .info-box i {
+            font-size: 2.2rem;
+            color: var(--main-color);
+        }
+        .info-box:hover i { color: var(--text-color); }
+        .info-details h4 {
+            font-size: 1.3rem;
+            color: var(--text-color);
+            margin-bottom: 0.2rem;
+        }
+        .info-details a {
+            font-size: 1.1rem;
+            color: var(--light-color);
+            text-transform: lowercase;
+        }
+        .info-box:hover .info-details a,
+        .info-box:hover .info-details h4 { color: var(--text-color); }
+
+        /* Footer */
+        .footer {
+            background-color: var(--second-bg-color);
+            padding: 3rem 5%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 1rem;
+        }
+        .footer .icons i {
+            font-size: 2rem;
+            color: var(--text-color);
+            margin: 0 1rem;
+            cursor: pointer;
+        }
+        .footer .icons i:hover { color: var(--main-color); }
+        .footer .navbar a {
+            font-size: 1.4rem;
+            color: var(--text-color);
+            margin: 0 1rem;
+        }
+        .footer .navbar a:hover { color: var(--main-color); text-decoration: underline; }
+        .footer .credit p {
+            font-size: 1.2rem;
+            color: var(--light-color);
+        }
+        .footer .credit p span { color: var(--main-color); }
+
+        /* Responsive */
+        @media(max-width:990px) {
+            html { font-size: 55%; }
+            .home {
+                flex-direction: column-reverse;
+                padding-top: 8rem;
+                gap: 2rem;
+                text-align: center;
+            }
+            .home .content { align-items: center; text-align: center; }
+            .home .content p { width: auto; max-width: 45rem; }
+            .home img { height: 32rem; width: 32rem; }
+        }
+        @media(max-width:700px) {
+            .header { position: relative; padding: 0.8rem 5%; }
+            .menu i { display: block; }
+            .header .navbar {
+                position: absolute;
+                top: 5rem;
+                left: 0;
+                width: 100%;
+                background-color: var(--main-color);
+                display: none;
+                flex-direction: column;
+                gap: 0.5rem;
+                padding: 1rem;
+                text-align: center;
+                z-index: 99;
+            }
+            .header .navbar.active { display: flex; }
+            .header .navbar a {
+                padding: 0.8rem;
+                width: 100%;
+                margin: 0;
+            }
+            .header .navbar a:hover { background: var(--white); color: var(--main-color); text-decoration: none; }
+            .home { padding-top: 2rem; min-height: auto; }
+            .home img { height: 28rem; width: 28rem; }
+            .contact .form-container form { flex-direction: column; align-items: center; }
+            .contact .form-container form .inputs,
+            .contact .form-container form .text { width: 100%; }
+            .contact .form-container form .inputs .input,
+            .contact .form-container form .text textarea { width: 100%; }
+        }
+        @media(max-width:450px) {
+            .home img { height: 24rem; width: 24rem; }
+            .contact-info { flex-direction: column; align-items: center; }
+            .info-box { width: 100%; justify-content: center; }
+            .enquiry-box { right: 10px; left: 10px; bottom: 10px; justify-content: space-between; }
+        }
+    </style>
 </head>
-<style>@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@100;200;300;400;500;600;700&display=swap');
-
-:root{
-    --main-color:#c120a8; /*#ff4b5c*/
-    --white:#c176b9;
-    --text-color:#FFF;
-    --bg-color:#080808;
-    --second-bg-color:#151515;
-    --light-color:#c176b9;
-} 
-*{
-    font-family: 'Poppins', sans-serif;
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-    text-transform: capitalize;
-    transition: all .2s linear;
-    text-decoration: none;
-}
-
-/* Skills Section - Small Version */
-.skills{
-    min-height: 80vh;  /* कम किया */
-    background-color: var(--bg-color);
-    padding: 4rem 5%;  /* padding थोड़ा कम */
-    display: flex;
-    flex-flow: column;
-    align-items: center;
-    justify-content: center;
-}
-
-.skills .heading{
-    color: var(--text-color);
-    font-size: 3.5rem;  /* थोड़ा छोटा */
-    text-align: center;
-    margin-bottom: 2rem;  /* कम किया */
-}
-
-.skills .heading span{
-    color: var(--main-color);
-}
-
-.skills-container{
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: center;
-    gap: 2rem;  /* gap कम की */
-    width: 100%;
-    max-width: 900px;  /* max-width कम की */
-}
-
-.skill-box{
-    flex: 1 1 300px;  /* छोटा किया */
-    background: linear-gradient(145deg, var(--second-bg-color), var(--bg-color));
-    border-radius: 1.5rem;  /* छोटा */
-    padding: 2rem 1.5rem;  /* padding कम */
-    border: .2rem solid var(--main-color);
-    transition: .5s ease-in-out;
-}
-
-.skill-box:hover{
-    box-shadow: 0 0 20px var(--main-color);  /* shadow कम */
-    transform: translateY(-0.5rem);  /* hover effect कम */
-}
-
-.skill-box h3{
-    font-size: 2rem;  /* छोटा */
-    color: var(--main-color);
-    text-align: center;
-    margin-bottom: 1.5rem;  /* कम */
-    text-transform: uppercase;
-    letter-spacing: 1px;  /* कम */
-    border-bottom: .2rem solid var(--main-color);
-    padding-bottom: 0.8rem;  /* कम */
-}
-
-.skill-icons{
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(90px, 1fr));  /* छोटा */
-    gap: 1rem;  /* gap कम */
-    padding: 0.5rem;  /* padding कम */
-}
-
-.skill-icon{
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: 0.5rem;  /* gap कम */
-    padding: 1rem 0.5rem;  /* padding कम */
-    background-color: var(--bg-color);
-    border-radius: 1rem;  /* छोटा */
-    border: .1rem solid var(--main-color);
-    transition: .3s ease-in-out;
-}
-
-.skill-icon:hover{
-    background-color: var(--main-color);
-    transform: scale(1.02);  /* hover effect कम */
-    box-shadow: 0 0 10px var(--main-color);
-}
-
-.skill-icon i{
-    font-size: 2.5rem;  /* बहुत छोटा (पहले 4rem था) */
-    color: var(--main-color);
-    transition: .3s ease-in-out;
-}
-
-.skill-icon:hover i{
-    color: var(--text-color);
-}
-
-.skill-icon span{
-    font-size: 1.2rem;  /* छोटा (पहले 1.4rem था) */
-    color: var(--text-color);
-    font-weight: 500;
-    transition: .3s ease-in-out;
-}
-
-.skill-icon:hover span{
-    color: var(--text-color);
-}
-
-/* Responsive Design */
-@media(max-width:700px){
-    .skills{
-        min-height: 70vh;
-        padding: 3rem 5%;
-    }
-    
-    .skills .heading{
-        font-size: 3rem;
-    }
-    
-    .skills-container{
-        gap: 1.5rem;
-    }
-    
-    .skill-box{
-        flex: 1 1 250px;
-        padding: 1.5rem 1rem;
-    }
-    
-    .skill-box h3{
-        font-size: 1.8rem;
-    }
-    
-    .skill-icons{
-        grid-template-columns: repeat(auto-fit, minmax(70px, 1fr));
-        gap: 0.8rem;
-    }
-    
-    .skill-icon i{
-        font-size: 2rem;
-    }
-    
-    .skill-icon span{
-        font-size: 1rem;
-    }
-}
-
-@media(max-width:450px){
-    .skill-icons{
-        grid-template-columns: repeat(3, 1fr);
-    }
-    
-    .skill-icon i{
-        font-size: 1.8rem;
-    }
-    
-    .skill-icon span{
-        font-size: 0.9rem;
-    }
-}
-::-webkit-scrollbar{
-    width: 1rem;
-    height: 10rem;
-}
-::-webkit-scrollbar-track{
-    color: transparent;
-}
-::-webkit-scrollbar-thumb{
-    color: var(--main-color);
-}
-html{
-    font-size: 63.5%;
-}
-.enquiry-box{
-    position: fixed;
-    bottom: 20px;
-    right: 20px;
-    background: linear-gradient(135deg, #0a0a0a, #2b0a3d);
-    color: #fff;
-    padding: 1.2rem 1.6rem;
-    border-radius: 1.2rem;
-    display: flex;
-    align-items: center;
-    gap: 1.5rem;
-    font-size: 1.3rem;
-    box-shadow: 0 0 25px rgba(160, 64, 255, 0.45);
-    z-index: 9999;
-    border: 1px solid rgba(180, 100, 255, 0.4);
-}
-
-.enquiry-actions{
-    display: flex;
-    gap: 1rem;
-}
-
-/* YES BUTTON */
-.yes-btn{
-    background: linear-gradient(135deg, #7f00ff, #b266ff);
-    color: #fff;
-    padding: 0.5rem 1.6rem;
-    border-radius: 2rem;
-    font-weight: 600;
-    font-size: 1.2rem;
-    transition: 0.3s ease;
-}
-
-.yes-btn:hover{
-    box-shadow: 0 0 15px rgba(180, 100, 255, 0.8);
-    transform: translateY(-1px);
-}
-
-/* NO BUTTON */
-.no-btn{
-    background: transparent;
-    border: 1px solid #b266ff;
-    color: #d9b3ff;
-    padding: 0.5rem 1.6rem;
-    border-radius: 2rem;
-    font-size: 1.2rem;
-    cursor: pointer;
-    transition: 0.3s ease;
-}
-
-.no-btn:hover{
-    background-color: rgba(178, 102, 255, 0.15);
-}
-body{
-    background-color: var(--bg-color);
-}
-.header{
-    position: fixed;
-    top: 0;
-    left: 0;
-    right: 0;
-    z-index: 100;
-    background-color: var(--bg-color);
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 2rem 5%;
-    margin-bottom: 2rem;
-}
-.logo{
-    font-size: 2rem;
-    color: var(--text-color);
-    text-transform: capitalize;
-    font-weight: 600;
-}
-.logo span{
-    color: var(--main-color);
-    text-transform: capitalize;
-}
-.header .navbar a{
-    font-size: 1.5rem;
-    color: var(--text-color);
-    text-transform: capitalize;
-    font-weight: 500;
-    margin: 0 1rem;
-}
-.header .navbar a#Home{
-    color: var(--main-color);
-    text-decoration: underline;
-}
-.header .navbar a:hover{
-    color: var(--main-color);
-    text-decoration: underline;
-}
-section{
-    padding:5rem 5%;
-}
-.home{
-    min-height: 110vh;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 5rem;
-}
-.home .content{
-    display: flex;
-    flex-flow: column;
-    align-items: start;
-    justify-content: center;
-    gap: 1rem;
-}
-.home .content h1{
-    font-size: 4rem;
-    color: var(--text-color);
-    text-transform: capitalize;
-}
-.home .content h1 span{
-    color: var(--main-color);
-}
-.home .content h3{
-    font-size: 2rem;
-    color: var(--text-color);
-    text-transform: capitalize;
-}
-.home .content p{
-    color: var(--text-color);
-    font-size: 1.2rem;
-    text-transform: lowercase;
-    line-height: 1.5;
-    width: 50rem;
-    margin-bottom: 1rem;
-    text-align: left;
-}
-.home .content .flex-btn{
-    display: inline-block;
-
-}
-.home .content .flex-btn .btn{
-    color: var(--main-color);
-    background-color: var(--bg-color);
-    padding: 1rem 2rem;
-    font-size: 1.5rem;
-    font-weight: 500;
-    border: .2rem solid var(--main-color);
-    border-radius: 0rem;
-}
-.home .content .flex-btn .btn.hire{
-    background-color: var(--main-color);
-    color: var(--text-color);
-    border: none;
-}
-.home .content .flex-btn .btn:hover{
-    background-color: var(--main-color);
-    color: var(--text-color);
-    border: none;
-    box-shadow: .1rem .5rem 1rem var(--main-color);
-}
-.home .content .icons{
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 1rem;
-    margin-bottom: 2rem;
-}
-.home .content .icons i{
-    color: var(--main-color);
-    font-size: 2rem;
-    border: .2rem solid var(--main-color);
-    padding: 1rem;
-    border-radius: 50%;
-}
-.home .content .icons i:hover{
-    cursor: pointer;
-    background-color: var(--main-color);
-    color: var(--text-color);
-    box-shadow: .1rem .5rem 1rem var(--main-color);
-}
-.home img{
-    border-radius: 50%;
-    height: 45rem;
-    width: 45rem;
-    object-fit: cover;
-    box-shadow: 0 0 2.5rem var(--main-color);
-}
-.home img:hover{
-    box-shadow: 0 0 2.5rem var(--main-color),
-                0 0 5rem var(--main-color),
-                0 0 10rem var(--main-color);
-}
-.text-animation{
-    font-size: 2rem;
-    color: var(--text-color);
-    text-transform: capitalize;
-    min-width: 28rem;
-    font-weight: 600;
-}
-.text-animation span{
-    position: relative;
-}
-.text-animation span::before{
-    content: "web developer";
-    color: var(--main-color);
-    animation: words 20s infinite;
-}
-.text-animation span::after{
-    content: "";
-    background-color: var(--bg-color);
-    position: absolute;
-    width: calc(100% + 8px);
-    height: 100%;
-    border-left: 3px solid var(--bg-color);
-    right: -8px;
-    animation: cursor 0.6s infinite,
-                typing 20s steps(14) infinite;
-}
-@keyframes cursor{
-    to{
-        border-left: 2px solid var(--main-color);
-    }
-}
-@keyframes words{
-    0%, 
-    20%{
-        content:"Full Stack Developer";
-    }
-    61%, 
-    80%{
-        content:"Web Developer";
-    }
-}
-@keyframes typing{
-    10%,
-    15%,
-    30%,
-    35%,
-    50%,
-    55%,
-    70%,
-    75%,
-    90%,
-    95%{
-        width: 0;
-    }
-    5%,
-    20%,
-    25%,
-    40%,
-    45%,
-    60%,
-    65%,
-    80%,
-    85%{
-        width: calc(100% + 8px);
-    }
-}
-.menu i{
-    color: var(--white);
-    font-size: 2rem;
-    display: none;
-}
-.menu i:hover{
-    color: var(--main-color);
-    text-shadow: .1rem .5rem 1rem var(--main-color);
-}
-
-.education{
-    padding-top: 4rem;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    flex-flow: column;
-    min-height: 100vh;
-    background-color: var(--second-bg-color);
-}
-
-.education .heading{
-    font-size: 5rem;
-    color: var(--text-color);
-    margin-bottom: 7rem;
-}
-.education .timeline-items{
-    max-width: 75rem;
-    margin: auto;
-    display: flex;
-    flex-wrap: wrap;
-    position: relative;
-}
-.education .timeline-items::before{
-    content: "";
-    position: absolute;
-    width: 5px;
-    height: 100%;
-    background-color: var(--main-color);
-    left: calc(50% - 1px);
-}
-.education .timeline-items .timeline-item{
-    margin-bottom: 4rem;
-    width: 100%;
-    position: relative;
-}
-.education .timeline-items .timeline-item:last-child{
-    margin-bottom: 0;
-}
-.education .timeline-items .timeline-item:nth-child(odd){
-    padding-right: calc(50% + 30px);
-    text-align: right;
-}
-
-.education .timeline-items .timeline-item:nth-child(even){
-    padding-left: calc(50% + 30px);
-    text-align: right;
-}
-.education .timeline-items .timeline-item .timeline-dot{
-    position: absolute;
-    left: calc(50% - 8px);
-    top: 10px;
-    height: 2rem;
-    width: 2rem;
-    border-radius: 50%;
-    background-color: var(--main-color);
-}
-.education .timeline-items .timeline-item .timeline-date{
-    color: var(--text-color);
-    font-size: 1.7rem;
-    font-weight: 600;
-}
-.education .timeline-items .timeline-item .timeline-content{
-    padding: 1rem;
-    width: 35rem;
-    border: .2rem solid var(--main-color);
-    border-radius: 3rem;
-    transition: .5s ease-in-out;
-}
-
-.education .timeline-items .timeline-item .timeline-content:hover{
-    cursor: pointer;
-    scale: 1.1;
-    box-shadow: 0 0 25px var(--main-color),
-                0 0 50px var(--main-color);
-
-}
-
-.education .timeline-items .timeline-item .timeline-content h3{
-    font-size: 1.5rem;
-    color: var(--text-color);
-    margin-bottom: 1rem;
-}
-.education .timeline-items .timeline-item .timeline-content p{
-    font-size: 1.1rem;
-    color: var(--text-color);
-    line-height: 2;
-    text-transform: lowercase;
-}
-.services{
-    min-height: 100vh;
-    background-color: var(--bg-color);
-    padding: 5rem 5%;
-    display: flex;
-    flex-flow: column;
-    align-items: center;
-    justify-content: center;
-}
-.services .heading{
-    color: var(--text-color);
-    font-size: 4rem;
-    text-align: center;
-    margin-bottom: 2rem;
-}
-.services .box-container{
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: center;
-    gap: 2rem;
-    width: 100%;
-}
-.services .box-container .box{
-    background-color: var(--main-color);
-    width: 40rem;
-    padding: 2rem;
-    border-radius: 3rem;
-    border: .2rem solid var(--main-color);
-    transition: .5s ease-in-out;
-}
-.services .box-container .box:hover{
-    background-color: var(--white);
-    box-shadow: .1rem .5rem 1rem var(--main-color);
-    scale: 1.1;
-}
-.services .box-container .box h3{
-    font-size: 1.7rem;
-    color: var(--text-color);
-    text-transform: capitalize;
-    margin-bottom: 1rem;
-}
-.services .box-container .box p{
-    font-size: 1.2rem;
-    color: var(--text-color);
-    text-transform: lowercase;
-    margin-bottom: 1rem;
-    line-height: 2;
-}
-.services .box-container .box:hover p,
-.services .box-container .box:hover h3
-{
-    color: var(--bg-color);
-}
-.testimonials{
-    min-height: 100vh;
-    background-color: var(--second-bg-color);
-    padding: 5rem 5%;
-    display: flex;
-    flex-flow: column;
-    align-items: center;
-    justify-content: center;
-}
-.testimonials .heading{
-    color: var(--text-color);
-    font-size: 4rem;
-    text-align: center;
-    margin-bottom: 2rem;
-}
-.testimonials .box-container{
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: center;
-    gap: 2rem;
-    width: 100%;
-    margin: 2rem 0;
-}
-.testimonials .box-container .box img{
-    height: 8rem;
-    width: 8rem;
-    object-fit: cover;
-    border-radius: 50%;
-    box-shadow: .1rem .5rem 1rem var(--main-color);
-    border: .2rem solid var(--main-color);
-}
-.testimonials .box-container .box{
-    background-color: var(--bg-color);
-    border-radius: 2rem;
-    display: flex;
-    flex-flow: column;
-    align-items: center;
-    justify-content: center;
-    gap: 1rem;
-    text-align: center;
-    padding: 3rem 1rem;
-    width: 30rem;
-    border: .1rem solid var(--main-color);
-
-}
-.testimonials .box-container .box h3{
-    color: var(--text-color);
-    font-size: 1.8rem;
-}
-.testimonials .box-container .box p{
-    color: var(--text-color);
-    font-size: 1.2rem;
-    line-height: 2;
-    text-transform: lowercase;
-}
-.testimonials .box-container .box .stars i{
-    color: gold;
-    font-size: 1rem;
-    margin: 1rem 0;
-}
-
-.testimonials .box-container .box:hover{
-    box-shadow: 0 0 25px var(--main-color),
-                0 0 50px var(--main-color);
-    transform: translateY(-2rem);
-    cursor: pointer;
-}
-.contact{
-    min-height: 100vh;
-    background-color: var(--bg-color);
-    padding: 5rem 5%;
-    display: flex;
-    flex-flow: column;
-    align-items: center;
-    justify-content: center;
-}
-.contact .heading{
-    color: var(--text-color);
-    font-size: 4rem;
-    text-align: center;
-    margin-bottom: 2rem;
-}
-.contact .heading span{
-    color: var(--main-color);
-}
-.contact .form-container{
-    width: 100%;
-}
-.contact .form-container form{
-    display: flex;
-    align-items: start;
-    justify-content: center;
-    gap: 1rem;
-    padding: 2rem;
-    width: 100%;
-}
-.contact .form-container form .inputs,
-.contact .form-container form .text{
-    display: flex;
-    flex-flow: column;
-    align-items: center;
-    justify-content: center;
-    gap: 1rem;
-    width: 49%;
-}
-
-.contact .form-container form .inputs .input,
-.contact .form-container form .text textarea{
-    background-color: var(--bg-color);
-    border: none;
-    padding: 1rem;
-    border-radius: 1rem;
-    width: 90%;
-    border: .1rem solid var(--main-color);
-    outline: none;
-    color: var(--text-color);
-    font-size: 1.5rem;
-    text-transform: capitalize;
-}
-
-.contact .form-container form .text textarea{
-    height: 15rem;
-    resize: none;
-}
-.contact .form-container form .text .btn{
-    color: var(--text-color);
-    font-size: 1.6rem;
-    text-transform: uppercase;
-    padding: 1rem 2rem;
-    border-radius: 3rem;
-    background-color: var(--main-color);
-    box-shadow: 0 0 25px var(--main-color);
-}
-.contact .form-container form .text .btn:hover{
-    box-shadow: 0 0 25px var(--main-color),
-                0 0 25px var(--main-color),
-                0 0 50px var(--main-color);
-
-}
-/* Contact Info Box */
-.contact-info{
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: center;
-    gap: 2rem;
-    margin-top: 3rem;
-    width: 100%;
-}
-
-.info-box{
-    background: linear-gradient(145deg, var(--second-bg-color), var(--bg-color));
-    border: .2rem solid var(--main-color);
-    border-radius: 1.5rem;
-    padding: 1.5rem 2.5rem;
-    display: flex;
-    align-items: center;
-    gap: 1.5rem;
-    transition: .3s ease-in-out;
-    min-width: 280px;
-    box-shadow: 0 0 15px rgba(193, 32, 168, 0.3);
-}
-
-.info-box:hover{
-    transform: translateY(-5px);
-    box-shadow: 0 0 25px var(--main-color);
-    background-color: var(--main-color);
-}
-
-.info-box i{
-    font-size: 2.5rem;
-    color: var(--main-color);
-    transition: .3s ease-in-out;
-}
-
-.info-box:hover i{
-    color: var(--text-color);
-}
-
-.info-details h4{
-    font-size: 1.4rem;
-    color: var(--text-color);
-    margin-bottom: 0.3rem;
-    text-transform: uppercase;
-    letter-spacing: 1px;
-}
-
-.info-details a{
-    font-size: 1.2rem;
-    color: var(--light-color);
-    text-transform: lowercase;
-    transition: .3s ease-in-out;
-    text-decoration: none;
-}
-
-.info-box:hover .info-details h4,
-.info-box:hover .info-details a{
-    color: var(--text-color);
-}
-
-/* Responsive for mobile */
-@media(max-width:700px){
-    .contact-info{
-        gap: 1.5rem;
-        margin-top: 2.5rem;
-    }
-    
-    .info-box{
-        padding: 1.2rem 2rem;
-        min-width: 250px;
-    }
-    
-    .info-box i{
-        font-size: 2rem;
-    }
-    
-    .info-details h4{
-        font-size: 1.2rem;
-    }
-    
-    .info-details a{
-        font-size: 1rem;
-    }
-}
-
-@media(max-width:450px){
-    .contact-info{
-        flex-direction: column;
-        gap: 1rem;
-        margin-top: 2rem;
-    }
-    
-    .info-box{
-        width: 100%;
-        min-width: auto;
-        padding: 1rem 1.5rem;
-    }
-}
-.footer{
-    background-color: var(--second-bg-color);
-    padding: 5rem 5%;
-    display: flex;
-    flex-flow: column;
-    align-items: center;
-    justify-content: center;
-    gap: 1rem;
-}
-.footer .icons i{
-    font-size: 2rem;
-    color: var(--text-color);
-    margin: 0 1rem;
-}
-.footer .icons i:hover{
-    color: var(--main-color);
-}
-.footer .navbar{
-    margin:2rem 0;
-}
-.footer .navbar a{
-    font-size: 1.5rem;
-    color: var(--text-color);
-    text-transform: capitalize;
-    font-weight: 500;
-    margin:2rem 1rem;
-
-}
-
-.footer .navbar a:hover{
-    color: var(--main-color);
-    text-decoration: underline;
-}
-.footer .credit p{
-    font-size: 1.3rem;
-    color: var(--light-color);
-    text-transform: capitalize;
-}
-.footer .credit p i,
-.footer .credit p span{
-    color: var(--main-color);
-}
-
-@media(max-width:990px){
-    html{
-        font-size: 55.5%;
-} 
-    .home{
-        flex-flow: column-reverse;
-        padding: 8rem 0;
-         padding-top: 15rem;
-    }
-}
-
-
-@media(max-width:700px){
-    html{
-        font-size: 50.5%;
-    }
-    .home img{
-        height: 35rem;
-        width: 35rem;
-    }
-    .home{
-        padding: 8rem 0;
-    }
-    section{
-        padding: 1rem;
-    }
-    .header{
-        position: relative;
-        padding: 0;
-    }
-    .header .logo,
-    .header .menu{
-        padding: 1rem;
-    }
-    .menu i{
-        display: flex;
-    }
-    .header .navbar.active{
-        display: grid;
-    }
-    .header .navbar{
-        position: absolute;
-        top: 7rem;
-        display: none;
-        text-align: center;
-        justify-content: center;
-        background-color: var(--main-color);
-        width: 100%;
-        gap: 2rem;
-        padding: 1rem;
-    }
-    .header .navbar a#Home{
-        color: var(--text-color);
-        text-decoration: none;
-    }
-    .header .navbar a{
-        width: 100%;
-        padding: 1rem;
-    }
-    .header .navbar a:hover,
-    .header .navbar a#Home:hover
-    {
-        background-color: var(--white);
-        color: var(--main-color);
-        text-decoration: none;
-
-        
-    }
-}
-@media(max-width:450px){
-    
-    .home .content p{
-        width: 35rem;
-    }
-    .education .timeline-items{
-        display: grid;
-
-    }
-    .contact .form-container form{
-        display: grid;
-       
-    }
-    .contact .form-container form .inputs,
-    .contact .form-container form .text{
-    width: 100%;
-}
-.contact .form-container form .inputs .input,
-.contact .form-container form .text textarea{
-   
-    width: 100%;
-}
-.contact{
-    padding: 1rem 0;
-}
-
-
-}
-</style>
 <body>
     <header class="header">
         <a href="#" class="logo">Sadiya <span>Fatmi</span></a>
@@ -993,7 +548,7 @@ section{
         <nav class="navbar">
             <a href="#Home">Home</a>
             <a href="#Services">Services</a>
-             <a href="#Skills">skills</a>
+            <a href="#Skills">skills</a>
             <a href="#Contact">Contact</a>
         </nav>
     </header>
@@ -1003,136 +558,92 @@ section{
             <h1>Hi, I am <span>Sadiya Fatmi</span></h1>
             <h3 class="text-animation">i'm a <span></span></h3>
             <p>I am Sadiya Fatmi, a Full Stack Developer focused on building modern, responsive, and user-friendly websites. I work with HTML, CSS, JavaScript, and Bootstrap to create clean designs and smooth user experiences. I help individuals and businesses build a strong and professional online presence.</p>
-
             <div class="flex-btn">
                 <a href="#Contact" class="btn">contact</a>
             </div>
         </div>
-        <img src="https://i.ibb.co/gFBZtZmx/Whats-App-Image-2026-03-02-at-13-52-03.jpg" alt="">
+        <img src="https://i.ibb.co/gFBZtZmx/Whats-App-Image-2026-03-02-at-13-52-03.jpg" alt="Sadiya Fatmi">
     </section>
-
-
 
     <section class="services" id="Services">
         <h2 class="heading">services</h2>
         <div class="box-container">
             <div class="box">
                 <h3>Testing</h3>
-                <p>I test websites to ensure they work smoothly across all devices and browsers. I focus on performance, responsiveness, and bug fixing to deliver a reliable and high-quality user experience.?</p>
-                
+                <p>I test websites to ensure they work smoothly across all devices and browsers. I focus on performance, responsiveness, and bug fixing to deliver a reliable and high-quality user experience.</p>
             </div>
             <div class="box">
                 <h3>UI Design</h3>
                 <p>I design clean, modern, and user-friendly interfaces that focus on visual appeal and ease of use. My goal is to create designs that improve user experience and reflect a strong brand identity.</p>
-                
             </div>
             <div class="box">
                 <h3>Frontend Development</h3>
                 <p>I build responsive and interactive user interfaces using modern web technologies. My focus is on performance, accessibility, and creating smooth user experiences across all devices.</p>
-                
             </div>
             <div class="box">
                 <h3>Backend Development</h3>
                 <p>I develop secure and scalable server-side solutions to manage data, logic, and application flow. I focus on performance, security, and smooth integration with frontend systems.</p>
-                
             </div>
         </div>
     </section>
 
-<!-- Skills Section -->
-<section class="skills" id="Skills">
-    <h2 class="heading">My <span>Skills</span></h2>
-    
-    <div class="skills-container">
-        <!-- Frontend Skills -->
-        <div class="skill-box">
-            <h3>Frontend</h3>
-            <div class="skill-icons">
-                <div class="skill-icon">
-                    <i class="fab fa-html5"></i>
-                    <span>HTML5</span>
+    <section class="skills" id="Skills">
+        <h2 class="heading">My <span>Skills</span></h2>
+        <div class="skills-container">
+            <div class="skill-box">
+                <h3>Frontend</h3>
+                <div class="skill-icons">
+                    <div class="skill-icon"><i class="fab fa-html5"></i><span>HTML5</span></div>
+                    <div class="skill-icon"><i class="fab fa-css3-alt"></i><span>CSS3</span></div>
+                    <div class="skill-icon"><i class="fab fa-js"></i><span>JS</span></div>
+                    <div class="skill-icon"><i class="fab fa-bootstrap"></i><span>BS</span></div>
                 </div>
-                <div class="skill-icon">
-                    <i class="fab fa-css3-alt"></i>
-                    <span>CSS3</span>
-                </div>
-                <div class="skill-icon">
-                    <i class="fab fa-js"></i>
-                    <span>JS</span>
-                </div>
-                <div class="skill-icon">
-                    <i class="fab fa-bootstrap"></i>
-                    <span>BS</span>
+            </div>
+            <div class="skill-box">
+                <h3>Backend</h3>
+                <div class="skill-icons">
+                    <div class="skill-icon"><i class="fab fa-node-js"></i><span>Node.js</span></div>
+                    <div class="skill-icon"><i class="fas fa-server"></i><span>Express</span></div>
+                    <div class="skill-icon"><i class="fas fa-database"></i><span>MongoDB</span></div>
+                    <div class="skill-icon"><i class="fas fa-database"></i><span>Mongoose</span></div>
                 </div>
             </div>
         </div>
+    </section>
 
-        <!-- Backend Skills -->
-        <div class="skill-box">
-            <h3>Backend</h3>
-            <div class="skill-icons">
-                <div class="skill-icon">
-                    <i class="fab fa-node-js"></i>
-                    <span>Node.js</span>
+    <section class="contact" id="Contact">
+        <h2 class="heading">Contact <span>me</span></h2>
+        <div class="form-container">
+            <form onsubmit="sendToWhatsApp(event)">
+                <div class="inputs">
+                    <input type="text" placeholder="full name" class="input" id="name" required>
+                    <input type="email" placeholder="email" class="input" id="email" required>
+                    <input type="number" placeholder="phone number" class="input" id="phone" required>
+                    <input type="text" placeholder="subject" class="input" id="subject" required>
                 </div>
-                <div class="skill-icon">
-                    <i class="fas fa-server"></i>
-                    <span>Express</span>
+                <div class="text">
+                    <textarea placeholder="your message" id="message" required></textarea>
+                    <button type="submit" class="btn">send message</button>
                 </div>
-                <div class="skill-icon">
-                    <i class="fas fa-database"></i>
-                    <span>MongoDB</span>
+            </form>
+        </div>
+        <div class="contact-info">
+            <div class="info-box">
+                <i class="fas fa-envelope"></i>
+                <div class="info-details">
+                    <h4>Email</h4>
+                    <a href="mailto:sadiyafatmi18@gmail.com">sadiyafatmi18@gmail.com</a>
                 </div>
-                <div class="skill-icon">
-                    <i class="fas fa-database"></i>
-                    <span>Mongoose</span>
+            </div>
+            <div class="info-box">
+                <i class="fas fa-phone-alt"></i>
+                <div class="info-details">
+                    <h4>Phone</h4>
+                    <a href="tel:+917292908610">+91 7292908610</a>
                 </div>
             </div>
         </div>
-    </div>
-</section>
-
-
-
-<section class="contact" id="Contact">
-    <h2 class="heading">Contact <span>me</span></h2>
-
-    <div class="form-container">
-        <form onsubmit="sendToWhatsApp(event)">
-            <div class="inputs">
-                <input type="text" placeholder="full name" class="input" id="name" required>
-                <input type="email" placeholder="email" class="input" id="email" required>
-                <input type="number" placeholder="phone number" class="input" id="phone" required>
-                <input type="text" placeholder="subject" class="input" id="subject" required>
-            </div>
-
-            <div class="text">
-                <textarea placeholder="your message" id="message" required></textarea>
-                <button type="submit" class="btn">send message</button>
-            </div>
-        </form>
-    </div>
-    <!-- Contact Info Box - Form ke Niche -->
-<div class="contact-info">
-    <div class="info-box">
-        <i class="fas fa-envelope"></i>
-        <div class="info-details">
-            <h4>Email</h4>
-            <a href="mailto:sadiyafatmi18@gmail.com">sadiyafatmi18@gmail.com</a>
-        </div>
-    </div>
-    
-    <div class="info-box">
-        <i class="fas fa-phone-alt"></i>
-        <div class="info-details">
-            <h4>Phone</h4>
-            <a href="tel:+917292908610">+91 7292908610</a>
-        </div>
-    </div>
-</div>
-</section>
-
-
+    </section>
 
     <footer class="footer">
         <div class="icons">
@@ -1147,57 +658,48 @@ section{
             <a href="#Skills">Skill</a>
             <a href="#Contact">Contact</a>
         </nav>
-        <div class="credit"><p><i class="fa fa-copyright" aria-hidden="true"></i> Sadiya Fatmi <span>||</span> all rights reserved    </p></div>
+        <div class="credit"><p><i class="fa fa-copyright" aria-hidden="true"></i> Sadiya Fatmi <span>||</span> all rights reserved</p></div>
     </footer>
 
-    <script>
-        menu = document.querySelector('.menu i');
-navbar = document.querySelector('.header .navbar');
-
-menu.onclick=()=>{
-    navbar.classList.toggle('active');
-} 
-
-function sendToWhatsApp(e){
-    e.preventDefault();
-
-    var name = document.getElementById("name").value;
-    var email = document.getElementById("email").value;
-    var phone = document.getElementById("phone").value;
-    var subject = document.getElementById("subject").value;
-    var message = document.getElementById("message").value;
-
-    var whatsappNumber = "917292908610"; // 7292908610
-
-    // सही फॉर्मेट में मैसेज बनाएं
-    var text = "Hello%0A%0A" + // "%0A" का मतलब है नई लाइन
-        " Name: " + name + "%0A" +
-        " Email: " + email + "%0A" +
-        " Phone: " + phone + "%0A" +
-        " Subject: " + subject + "%0A" +
-        " Message:%0A" + message;
-
-    window.open(
-        "https://wa.me/" + whatsappNumber + "?text=" + text,
-        "_blank"
-    );
-}
-    </script>
-<!-- Business Website Enquiry Box -->
-<div class="enquiry-box">
-    <span>Kya aap apne business ke liye website banwana chahte hain?</span>
-
-    <div class="enquiry-actions">
-        <a href="https://wa.me/917292908610?text=Hello%20mai%20apne%20business%20ke%20liye%20website%20banwana%20chahta%20ya%20chahti%20hu"
-           target="_blank"
-           class="yes-btn">Yes</a>
-
-        <button class="no-btn" onclick="this.closest('.enquiry-box').style.display='none'">
-            No
-        </button>
+    <div class="enquiry-box">
+        <span>Kya aap apne business ke liye website banwana chahte hain?</span>
+        <div class="enquiry-actions">
+            <a href="https://wa.me/917292908610?text=Hello%20mai%20apne%20business%20ke%20liye%20website%20banwana%20chahta%20ya%20chahti%20hu" target="_blank" class="yes-btn">Yes</a>
+            <button class="no-btn" onclick="this.closest('.enquiry-box').style.display='none'">No</button>
+        </div>
     </div>
-</div>
+
+    <script>
+        let menuBtn = document.querySelector('.menu i');
+        let navbar = document.querySelector('.header .navbar');
+        if(menuBtn) {
+            menuBtn.onclick = () => {
+                navbar.classList.toggle('active');
+            }
+        }
+        // close navbar on link click
+        document.querySelectorAll('.navbar a').forEach(link => {
+            link.addEventListener('click', () => {
+                navbar.classList.remove('active');
+            });
+        });
+
+        function sendToWhatsApp(e) {
+            e.preventDefault();
+            let name = document.getElementById("name").value;
+            let email = document.getElementById("email").value;
+            let phone = document.getElementById("phone").value;
+            let subject = document.getElementById("subject").value;
+            let message = document.getElementById("message").value;
+            let whatsappNumber = "917292908610";
+            let text = "Hello%0A%0A" +
+                " Name: " + name + "%0A" +
+                " Email: " + email + "%0A" +
+                " Phone: " + phone + "%0A" +
+                " Subject: " + subject + "%0A" +
+                " Message:%0A" + message;
+            window.open("https://wa.me/" + whatsappNumber + "?text=" + text, "_blank");
+        }
+    </script>
 </body>
-
 </html>
-
